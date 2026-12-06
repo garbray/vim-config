@@ -34,8 +34,13 @@ stow
 tree-sitter-cli
 uv
 
-# Neovim
+# Neovim (mason downloads with wget/curl, extracts with unzip/gzip/tar)
 neovim
+wget
+curl
+unzip
+gzip
+tar
 
 # Git
 github-cli

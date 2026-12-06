@@ -9,6 +9,12 @@ curl
 file
 git
 
+# Neovim: mason downloads with wget/curl, extracts with unzip/gzip/tar
+wget
+unzip
+gzip
+tar
+
 # Shell (zsh from apt so it's in /etc/shells for chsh)
 zsh
 stow
