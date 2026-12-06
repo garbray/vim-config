@@ -6,6 +6,8 @@
 [core]
 	# pin the key so ssh-agent can't offer the work one first
 	sshCommand = ssh -i ~/.ssh/github_personal -o IdentitiesOnly=yes
-# own repos over ssh, so https remotes don't depend on keychain credentials
+# push own repos over ssh, so https remotes don't depend on keychain credentials.
+# pushInsteadOf, not insteadOf: fetch/clone stays https, so public repos (lazy.nvim
+# plugins like garbray/simple-term) install on machines without the ssh key.
 [url "git@github.com:garbray/"]
-	insteadOf = https://github.com/garbray/
+	pushInsteadOf = https://github.com/garbray/

@@ -124,8 +124,8 @@ Other symptoms:
   `~/.config/git-accounts/personal.gitconfig` (default), then, for repos under
   `~/workspace/work/`, `work.gitconfig`, which includes the machine-local
   `~/.config/git/work.gitconfig` (work email only). Each sets `user.email` and
-  `core.sshCommand = ssh -i ~/.ssh/github_<account> -o IdentitiesOnly=yes`. `insteadOf` turns
-  `https://github.com/` remotes into ssh (all in work, only `garbray/*` elsewhere), so
+  `core.sshCommand = ssh -i ~/.ssh/github_<account> -o IdentitiesOnly=yes`. `insteadOf` (work) / `pushInsteadOf` (personal) turn
+  `https://github.com/` remotes into ssh (all in work; only pushes to `garbray/*` elsewhere, so public repos clone without the key), so
   keychain HTTPS credentials never pick the account.
 - **gh**: `~/.config/zsh/ghAccount` runs on every `cd` and exports `GH_TOKEN` for the
   folder's account, read from gh's keyring (`gh auth token --user`). Per terminal; every
