@@ -11,7 +11,7 @@ installation automation for macOS, omarchy (Arch + Hyprland) and Ubuntu desktop.
 
 - `install.sh` - single entry point: detects OS (`macos` | `omarchy` | `ubuntu`), runs `packages`, `link`, `setup`
 - `install/lib.sh` - logging, OS detection, backup of conflicting files before stow
-- `install/common/` - cross-OS steps: `mise.sh`, `shell.sh` (oh-my-zsh, chsh), `git.sh`,
+- `install/common/` - cross-OS steps: `mise.sh`, `shell.sh` (oh-my-zsh, chsh), `git.sh`, `nvim.sh` (`Lazy! restore`),
   `taskwarrior.sh` (local data dir, sync.rc, sync cron)
 - `install/macos/` - `packages.sh` + `Brewfile`
 - `install/omarchy/` - `packages.sh` + `packages.txt` (installed with `yay -S --needed`)
@@ -40,7 +40,7 @@ Conventions:
 ./install.sh                 # everything
 ./install.sh link            # restow dotfiles after adding/moving files
 ./install.sh packages        # sync packages after editing Brewfile / packages.txt
-./install.sh git             # one setup step (mise|shell|git|taskwarrior)
+./install.sh git             # one setup step (mise|shell|git|taskwarrior|nvim)
 ./install.sh git --check     # test personal/work GitHub accounts
 projectSelector              # tmux session selector
 mise install                 # sync runtimes after editing .tool-versions
