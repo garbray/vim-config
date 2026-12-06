@@ -7,3 +7,6 @@ mapfile -t pkgs < <(grep -Ev '^\s*(#|$)' "$REPO/install/omarchy/packages.txt")
 
 log "yay -S ${#pkgs[@]} packages"
 yay -S --needed --noconfirm "${pkgs[@]}"
+
+# Arch has no cron by default; taskwarrior's sync job needs it
+systemctl is-enabled --quiet cronie || sudo systemctl enable --now cronie
