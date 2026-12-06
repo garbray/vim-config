@@ -3,7 +3,7 @@
 #
 #   packages  OS packages (Homebrew on macOS, yay on omarchy, apt + Homebrew on ubuntu)
 #   link      stow dotfiles/common + dotfiles/<os> into $HOME
-#   setup     every step below: mise, shell, git, taskwarrior
+#   setup     every step below: mise, shell, git, taskwarrior, nvim
 #   all       packages, link, setup, in that order (default)
 #   <step>    one setup step, e.g. `git` or `git --check` (install/common/<step>.sh)
 set -euo pipefail
@@ -44,7 +44,7 @@ link() {
 }
 
 setup() {
-    for step in mise shell git taskwarrior; do
+    for step in mise shell git taskwarrior nvim; do
         bash "$REPO/install/common/$step.sh"
     done
 }
@@ -54,7 +54,7 @@ case "${1:-all}" in
     link) link ;;
     setup) setup ;;
     all) packages && link && setup ;;
-    mise | shell | git | taskwarrior) bash "$REPO/install/common/$1.sh" "${@:2}" ;;
+    mise | shell | git | taskwarrior | nvim) bash "$REPO/install/common/$1.sh" "${@:2}" ;;
     *) sed -n '2,8p' "$0"; exit 1 ;;
 esac
 
