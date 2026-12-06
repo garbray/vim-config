@@ -20,6 +20,11 @@ if [[ -f "$old" && ! -e "$data/taskchampion.sqlite3" ]]; then
     log "copied task db to $data"
 fi
 
+if ! command -v crontab &>/dev/null; then
+    warn "no crontab (install cronie); skipped task-sync cron job"
+    exit 0
+fi
+
 job="*/15 * * * * \$HOME/.local/bin/task-sync >/dev/null 2>&1"
 current="$(crontab -l 2>/dev/null || true)"
 if ! grep -qF "task-sync" <<<"$current"; then

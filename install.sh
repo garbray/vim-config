@@ -12,8 +12,17 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export REPO
 source "$REPO/install/lib.sh"
 
+if [[ $EUID -eq 0 ]]; then
+    warn "run as your user, not root/sudo (installs into \$HOME; scripts sudo when needed)"
+    exit 1
+fi
+
 OS="$(detect_os)"
-[[ "$OS" == unsupported ]] && { warn "only macOS, omarchy and ubuntu are supported"; exit 1; }
+if [[ "$OS" == unsupported ]]; then
+    # shellcheck disable=SC1091
+    warn "only macOS, omarchy and ubuntu are supported ($(uname -s), $(. /etc/os-release 2>/dev/null && echo "${PRETTY_NAME:-}"))"
+    exit 1
+fi
 log "detected $OS"
 
 packages() {

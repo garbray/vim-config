@@ -8,13 +8,22 @@ RESET="\033[0m"
 log() { printf "${GREEN}==>${RESET} %s\n" "$*"; }
 warn() { printf "${YELLOW}warn:${RESET} %s\n" "$*" >&2; }
 
+# os_release_is <id>: /etc/os-release ID or ID_LIKE matches <id>
+os_release_is() {
+    [[ -r /etc/os-release ]] || return 1
+    # shellcheck disable=SC1091
+    (. /etc/os-release && [[ "${ID:-}" == "$1" || " ${ID_LIKE:-} " == *" $1 "* ]])
+}
+
 # macos | omarchy | ubuntu | unsupported
 detect_os() {
     if [[ "$(uname -s)" == "Darwin" ]]; then
         echo macos
-    elif [[ -d "$HOME/.local/share/omarchy" ]]; then
+    elif [[ -d "$HOME/.local/share/omarchy" || -d /usr/share/omarchy ]] ||
+        compgen -c omarchy- &>/dev/null || os_release_is arch; then
+        # omarchy is Arch; any Arch box with yay takes the same path
         echo omarchy
-    elif [[ -r /etc/os-release ]] && grep -q '^ID=ubuntu$' /etc/os-release; then
+    elif os_release_is ubuntu; then
         echo ubuntu
     else
         echo unsupported
