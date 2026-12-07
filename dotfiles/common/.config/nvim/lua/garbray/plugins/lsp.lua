@@ -1,7 +1,16 @@
 -- LSP: server installation, attach keymaps, diagnostics UI.
 return {
 	{ "folke/lazydev.nvim", ft = "lua", opts = {} },
-	{ "mason-org/mason.nvim", opts = {} },
+	{
+		"mason-org/mason.nvim",
+		opts = {
+			-- local overrides first (see lua/garbray/mason-registry/), then upstream
+			registries = {
+				"lua:garbray.mason-registry",
+				"github:mason-org/mason-registry",
+			},
+		},
+	},
 	{
 		"mason-org/mason-lspconfig.nvim",
 		dependencies = { "mason-org/mason.nvim" },
