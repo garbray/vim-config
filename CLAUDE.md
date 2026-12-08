@@ -16,7 +16,7 @@ installation automation for macOS, omarchy (Arch + Hyprland) and Ubuntu desktop.
 - `install/macos/` - `packages.sh` + `Brewfile`
 - `install/omarchy/` - `packages.sh` + `packages.txt` (installed with `yay -S --needed`)
 - `install/ubuntu/` - `packages.sh` + `apt.txt` (base) + `Brewfile` (Homebrew on Linux,
-  CLI tools); ghostty via snap, Nerd Font downloaded
+  CLI tools); ghostty and blender via snap, Nerd Font downloaded
 - `dotfiles/common/` - stow package mirroring `$HOME`, used on every OS: `.zshrc`,
   `.tmux.conf`, `.tool-versions`, `.config/{nvim,zsh,tmux,lazygit,ghostty,kitty,task-warrior,git-accounts}`,
   `.local/bin/{projectSelector,task-sync}`

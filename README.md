@@ -17,7 +17,7 @@ error. It runs three steps in order:
 
 | Step | macOS | omarchy | Ubuntu |
 |---|---|---|---|
-| `packages` | installs Homebrew if missing, then `brew bundle` from [`Brewfile`](./install/macos/Brewfile) | `yay -S --needed` from [`packages.txt`](./install/omarchy/packages.txt) | `apt-get` from [`apt.txt`](./install/ubuntu/apt.txt), Homebrew on Linux + [`Brewfile`](./install/ubuntu/Brewfile), ghostty (snap), FiraCode Nerd Font |
+| `packages` | installs Homebrew if missing, then `brew bundle` from [`Brewfile`](./install/macos/Brewfile) | `yay -S --needed` from [`packages.txt`](./install/omarchy/packages.txt) | `apt-get` from [`apt.txt`](./install/ubuntu/apt.txt), Homebrew on Linux + [`Brewfile`](./install/ubuntu/Brewfile), ghostty + blender (snap), FiraCode Nerd Font |
 | `link` | stows `dotfiles/common` + `dotfiles/macos` into `~` | stows `dotfiles/common` into `~` | same as omarchy |
 | `setup` | mise runtimes, oh-my-zsh, git/gh config, taskwarrior | same, and switches login shell from bash to zsh | same as omarchy |
 

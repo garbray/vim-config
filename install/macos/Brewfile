@@ -70,6 +70,7 @@ brew "highlight"
 brew "trash-cli"
 
 # Casks
+cask "blender"
 cask "firefox"
 cask "font-fira-code-nerd-font"
 cask "ghostty"
