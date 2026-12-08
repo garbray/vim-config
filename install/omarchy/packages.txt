@@ -58,6 +58,9 @@ trash-cli
 xh
 yt-dlp
 
+# 3D
+blender
+
 # Terminals + fonts
 ghostty
 kitty

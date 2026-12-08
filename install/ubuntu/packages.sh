@@ -23,6 +23,12 @@ if ! command -v ghostty &>/dev/null; then
     sudo snap install ghostty --classic || warn "ghostty install failed"
 fi
 
+# apt's blender lags several releases; the snap is published by Blender Foundation
+if ! command -v blender &>/dev/null; then
+    log "installing blender (snap)"
+    sudo snap install blender --classic || warn "blender install failed"
+fi
+
 fonts="$HOME/.local/share/fonts/FiraCodeNerdFont"
 if [[ ! -d "$fonts" ]]; then
     log "installing FiraCode Nerd Font"
